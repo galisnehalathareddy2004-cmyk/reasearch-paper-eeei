@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta property="og:title" content="Technical Paper: Scholarship Recommender System">
+<meta property="og:description" content="View the full technical specification and architectural diagrams for the V2 scholarship engine.">
+<meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/337/337946.png">
+    
+    <title>Scholarship Portal | Academic Archive</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/337/337946.png" type="image/png">
+
+    <style>
+        :root {
+            --bg: #000;
+            --danger: #ff3b30;
+            --terminal: #00ff41;
+            --ios-blue: #007aff;
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body, html {
+            margin: 0; padding: 0;
+            background: #f2f2f7;
+            font-family: -apple-system, system-ui, sans-serif;
+            height: 100%; width: 100%;
+            overflow: hidden;
+        }
+
+        /* Professional Landing */
+        #gate {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            height: 100vh; padding: 20px;
+        }
+
+        .paper-card {
+            background: white; width: 100%; max-width: 360px;
+            padding: 40px 25px; border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .badge {
+            background: #e8f0fe; color: #1a73e8;
+            padding: 5px 12px; border-radius: 20px;
+            font-size: 12px; font-weight: 700;
+            display: inline-block; margin-bottom: 15px;
+        }
+
+        .btn-view {
+            background: var(--ios-blue); color: white;
+            width: 100%; padding: 18px; border: none;
+            border-radius: 12px; font-size: 17px; font-weight: 600;
+            margin-top: 25px; cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* The Terminal */
+        #terminal {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: var(--bg); color: var(--terminal);
+            padding: 25px 15px;
+            font-family: "SF Mono", "Consolas", monospace;
+            font-size: 13px; line-height: 1.6;
+            overflow-y: auto; z-index: 9999;
+        }
+
+        .crit { color: var(--danger); font-weight: 900; text-transform: uppercase; }
+        .sys { color: #5ac8fa; }
+
+        /* The Prank End */
+        #reveal {
+            display: none; position: fixed; inset: 0;
+            background: #000; z-index: 10000;
+            flex-direction: column; align-items: center; justify-content: center;
+            color: white; text-align: center; padding: 20px;
+        }
+
+        .shake { animation: shake 0.2s ease-in-out infinite; }
+        @keyframes shake {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            50% { transform: translate(-2px, -1px) rotate(1deg); }
+            100% { transform: translate(2px, 1px) rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="gate">
+    <div class="paper-card">
+        <span class="badge">ACADEMIC PEER REVIEW</span>
+        <div style="font-size: 55px; margin-bottom: 10px;">📄</div>
+        <h2 style="margin: 0; font-size: 20px; color: #1c1c1e;">Scholarship Recommender System</h2>
+        <p style="color: #8e8e93; font-size: 14px; margin-top: 8px;">Technical Specification V2.1.4</p>
+        <button class="btn-view" onclick="startPanic()">Access Full Paper</button>
+    </div>
+</div>
+
+<div id="terminal"></div>
+
+<div id="reveal">
+    <h1 style="font-size: 80px; margin: 0;">🤡</h1>
+    <h1 style="color: var(--danger); font-size: 42px; margin: 10px 0;">APRIL FOOLS!</h1>
+    <p style="font-size: 18px; color: #aaa;">Your phone is safe. Your <b>Scholarship System</b> project is safe. Your stress levels... probably not.</p>
+    <button class="btn-view" style="max-width: 220px; background: #333;" onclick="location.reload()">I Survived</button>
+</div>
+
+<script>
+    const term = document.getElementById("terminal");
+    
+    const logs = [
+        { t: "> Establishing encrypted tunnel to University DB...", d: 1200 },
+        { t: "[!] CRITICAL: Document 'Scholarship_Recommender' contains unverified script.", d: 1500, c: "crit" },
+        { t: "> Exploiting kernel memory overflow...", d: 1000 },
+        { t: "> Handshake accepted: " + navigator.platform + " / ID: " + Math.random().toString(36).substr(2, 9).toUpperCase(), d: 1000, c: "sys" },
+        { t: "> Accessing Personal Photos... [100% GRANTED]", d: 3000 },
+        { t: "> Found 4,281 private images. Syncing to remote cloud...", d: 1200, c: "crit" },
+        { t: "> [LIVE] Recording Front Camera Stream...", d: 2500, c: "crit" },
+        { t: "> Accessing Google/iCloud Saved Passwords...", d: 3500 },
+        { t: "> Extraction: SUCCESS. 'bank_credentials.db' copied.", d: 1500, c: "sys" },
+        { t: "> Downloading Contacts and Chat History (WhatsApp/SMS)...", d: 3000 },
+        { t: "> Forwarding all data to 45.22.x.192 [RU]", d: 4000 },
+        { t: "> PROGRESS: [####------] 42%", d: 2000 },
+        { t: "> PROGRESS: [########--] 81%", d: 2500 },
+        { t: "> PROGRESS: [##########] 100%", d: 3000, c: "sys" },
+        { t: "[SYSTEM] Initiating full device wipe to hide intrusion...", d: 2000, c: "crit" },
+        { t: "> Formatting /system/root...", d: 3000, c: "crit" },
+        { t: "> Deleting 'Scholarship Recommender System' project...", d: 1000 },
+        { t: "> Partition destroyed.", d: 1000, c: "crit" },
+        { t: "REBOOTING IN 3...", d: 1200, c: "crit" },
+        { t: "2...", d: 1000, c: "crit" },
+        { t: "1...", d: 1000, c: "crit" },
+        { t: "BYE.", d: 500 }
+    ];
+
+    function startPanic() {
+        // Change the Tab Title to something scary instantly
+        document.title = "⚠️ CRITICAL SYSTEM ERROR";
+        
+        document.getElementById("gate").style.display = "none";
+        term.style.display = "block";
+        
+        if ("vibrate" in navigator) navigator.vibrate([100, 50, 100]);
+        runLogs(0);
+    }
+
+    function runLogs(i) {
+        if (i < logs.length) {
+            const div = document.createElement("div");
+            div.style.marginBottom = "12px";
+            if (logs[i].c === "crit") div.className = "crit";
+            if (logs[i].c === "sys") div.className = "sys";
+            
+            div.innerText = logs[i].t;
+            term.appendChild(div);
+            term.scrollTop = term.scrollHeight;
+
+            if (logs[i].c === "crit" && "vibrate" in navigator) navigator.vibrate(200);
+
+            setTimeout(() => runLogs(i + 1), logs[i].d);
+        } else {
+            setTimeout(() => {
+                // Reset title at the end
+                document.title = "APRIL FOOL! 😂";
+                term.style.display = "none";
+                const reveal = document.getElementById("reveal");
+                reveal.style.display = "flex";
+                reveal.classList.add("shake");
+                setTimeout(() => reveal.classList.remove("shake"), 1000);
+            }, 800);
+        }
+    }
+</script>
+
+</body>
+</html>
